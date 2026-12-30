@@ -1,0 +1,122 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --tx-bg: #0b0d17;
+  --tx-surface: #121626;
+  --tx-surface-alt: #181d33;
+  --tx-border: #242b45;
+  --tx-text: #f3f5fc;
+  --tx-text-muted: #98a2c3;
+  --tx-accent: #7c5cff;
+  --tx-accent-hover: #6a47f5;
+  --tx-accent-gradient: linear-gradient(135deg, #7c5cff 0%, #3b82f6 100%);
+  --tx-bubble-out: linear-gradient(135deg, #6b4eff 0%, #3b82f6 100%);
+  --tx-bubble-out-text: #ffffff;
+  --tx-bubble-in: #1a2038;
+  --tx-bubble-in-text: #edf0fb;
+  --tx-font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --tx-font-size: 15px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--tx-bg);
+  color: var(--tx-text);
+  font-family: var(--tx-font-family);
+  font-size: var(--tx-font-size);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.tx-surface {
+  background-color: var(--tx-surface);
+  color: var(--tx-text);
+  border-color: var(--tx-border);
+}
+
+.tx-surface-alt {
+  background-color: var(--tx-surface-alt);
+  color: var(--tx-text);
+  border-color: var(--tx-border);
+}
+
+.tx-canvas {
+  background-color: var(--tx-bg);
+  color: var(--tx-text);
+}
+
+.tx-muted {
+  color: var(--tx-text-muted);
+}
+
+.tx-border {
+  border-color: var(--tx-border);
+}
+
+.tx-accent-bg {
+  background: var(--tx-accent-gradient);
+  color: #ffffff;
+}
+
+.tx-accent-text {
+  color: var(--tx-accent);
+}
+
+.tx-bubble-out {
+  background: var(--tx-bubble-out);
+  color: var(--tx-bubble-out-text);
+}
+
+.tx-bubble-in {
+  background-color: var(--tx-bubble-in);
+  color: var(--tx-bubble-in-text);
+  border: 1px solid var(--tx-border);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--tx-text-muted) 28%, transparent);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--tx-text-muted) 45%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@keyframes tx-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tx-fade-up {
+  animation: tx-fade-up 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}

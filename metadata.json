@@ -1,0 +1,6 @@
+{
+  "name": "TalkX",
+  "description": "Your Chats. Your Style. Your Rules. A modern encrypted messaging app with Firebase real-time sync, privacy controls, and 100+ custom themes.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

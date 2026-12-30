@@ -1,0 +1,265 @@
+{
+  "entities": {
+    "PublicUser": {
+      "title": "PublicUser",
+      "description": "Publicly discoverable TalkX user profile without email or phone PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "about": { "type": "string", "maxLength": 200 },
+        "online": { "type": "boolean" },
+        "isPublic": { "type": "boolean" },
+        "publicKey": { "type": "string", "maxLength": 512 },
+        "lastSeen": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "isPublic", "createdAt", "updatedAt"]
+    },
+    "PrivateUserInfo": {
+      "title": "PrivateUserInfo",
+      "description": "Owner-only PII record storing email and phone number.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 254 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt", "updatedAt"]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Owner-only customization, privacy, notification, and automation settings.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "themeId": { "type": "string", "maxLength": 64 },
+        "fontFamily": { "type": "string", "maxLength": 40 },
+        "fontSize": { "type": "string", "enum": ["sm", "md", "lg", "xl"] },
+        "bubbleStyle": { "type": "string", "enum": ["rounded", "sharp", "ios", "minimal"] },
+        "tickStyle": { "type": "string", "enum": ["classic", "double-dot", "check-circle", "minimal"] },
+        "hideLastSeen": { "type": "boolean" },
+        "hideOnlineStatus": { "type": "boolean" },
+        "hideBlueTicks": { "type": "boolean" },
+        "hideTypingIndicator": { "type": "boolean" },
+        "hideRecordingIndicator": { "type": "boolean" },
+        "hideStatusViews": { "type": "boolean" },
+        "antiDeleteEnabled": { "type": "boolean" },
+        "dndEnabled": { "type": "boolean" },
+        "sleepModeEnabled": { "type": "boolean" },
+        "sleepStart": { "type": "string", "maxLength": 5 },
+        "sleepEnd": { "type": "string", "maxLength": 5 },
+        "autoReplyEnabled": { "type": "boolean" },
+        "autoReplyText": { "type": "string", "maxLength": 300 },
+        "appLanguage": { "type": "string", "maxLength": 16 },
+        "profilePhotoVisibility": { "type": "string", "enum": ["everyone", "contacts", "nobody"] },
+        "aboutVisibility": { "type": "string", "enum": ["everyone", "contacts", "nobody"] },
+        "statusVisibility": { "type": "string", "enum": ["everyone", "contacts", "only"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "themeId", "createdAt", "updatedAt"]
+    },
+    "Chat": {
+      "title": "Chat",
+      "description": "One-to-one or group conversation metadata.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "type": { "type": "string", "enum": ["direct", "group"] },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 300 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "memberIds": { "type": "array" },
+        "adminIds": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lastMessageText": { "type": "string", "maxLength": 200 },
+        "lastMessageSenderId": { "type": "string", "maxLength": 128 },
+        "announcement": { "type": "string", "maxLength": 300 },
+        "inviteCode": { "type": "string", "maxLength": 32 },
+        "onlyAdminsMessage": { "type": "boolean" },
+        "disappearingHours": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "type", "name", "memberIds", "adminIds", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Message": {
+      "title": "Message",
+      "description": "Message inside a chat subcollection.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "chatId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "text": { "type": "string", "maxLength": 4000 },
+        "mediaType": { "type": "string", "enum": ["text", "image", "video", "audio", "voice", "document", "location", "contact", "gif", "sticker"] },
+        "mediaUrl": { "type": "string", "maxLength": 1000 },
+        "replyToId": { "type": "string", "maxLength": 128 },
+        "replyPreview": { "type": "string", "maxLength": 200 },
+        "forwarded": { "type": "boolean" },
+        "edited": { "type": "boolean" },
+        "deletedForEveryone": { "type": "boolean" },
+        "pinned": { "type": "boolean" },
+        "encrypted": { "type": "boolean" },
+        "iv": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["sending", "sent", "delivered", "read"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "chatId", "senderId", "text", "mediaType", "status", "createdAt", "updatedAt"]
+    },
+    "Group": {
+      "title": "Group",
+      "description": "Dedicated group directory metadata synced with group chats.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "description": { "type": "string", "maxLength": 300 },
+        "photoURL": { "type": "string", "maxLength": 1000 },
+        "memberIds": { "type": "array" },
+        "adminIds": { "type": "array" },
+        "createdBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "announcement": { "type": "string", "maxLength": 300 },
+        "inviteCode": { "type": "string", "maxLength": 32 },
+        "onlyAdminsSend": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "memberIds", "adminIds", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Status": {
+      "title": "Status",
+      "description": "24-hour disappearing status update.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerName": { "type": "string", "maxLength": 80 },
+        "ownerAvatar": { "type": "string", "maxLength": 1000 },
+        "type": { "type": "string", "enum": ["text", "image", "video"] },
+        "content": { "type": "string", "maxLength": 1000 },
+        "caption": { "type": "string", "maxLength": 300 },
+        "bgColor": { "type": "string", "maxLength": 32 },
+        "privacy": { "type": "string", "enum": ["everyone", "contacts", "only"] },
+        "viewCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "ownerName", "type", "content", "privacy", "createdAt", "updatedAt"]
+    },
+    "CallRecord": {
+      "title": "CallRecord",
+      "description": "Voice or video call log record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "callerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "calleeId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "participantIds": { "type": "array" },
+        "type": { "type": "string", "enum": ["voice", "video"] },
+        "status": { "type": "string", "enum": ["ringing", "connected", "ended", "missed", "declined"] },
+        "durationSec": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "callerId", "calleeId", "participantIds", "type", "status", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "NotificationItem",
+      "description": "Per-user notification entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 120 },
+        "body": { "type": "string", "maxLength": 300 },
+        "kind": { "type": "string", "enum": ["message", "group", "call", "missed", "status", "security"] },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "body", "kind", "read", "createdAt", "updatedAt"]
+    },
+    "DeviceRecord": {
+      "title": "DeviceRecord",
+      "description": "Registered client device for FCM push notifications.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "maxLength": 80 },
+        "platform": { "type": "string", "enum": ["android", "web", "tablet"] },
+        "fcmToken": { "type": "string", "maxLength": 512 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "label", "platform", "createdAt", "updatedAt"]
+    },
+    "BlockedUser": {
+      "title": "BlockedUser",
+      "description": "Contact blocked by the owner user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "blockedUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "maxLength": 200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "blockedUid", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "PublicUser" },
+      "description": "Public profile metadata without PII."
+    },
+    "/user_private/{userId}": {
+      "schema": { "$ref": "PrivateUserInfo" },
+      "description": "Owner-isolated PII (email, phone)."
+    },
+    "/user_settings/{userId}": {
+      "schema": { "$ref": "UserSettings" },
+      "description": "Owner-only privacy, theme, and notification preferences."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "Chat" },
+      "description": "Direct and group chats scoped to memberIds."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "Message" },
+      "description": "Messages protected by parent chat membership Master Gate."
+    },
+    "/groups/{groupId}": {
+      "schema": { "$ref": "Group" },
+      "description": "Group records scoped to memberIds."
+    },
+    "/statuses/{statusId}": {
+      "schema": { "$ref": "Status" },
+      "description": "24-hour status updates with privacy visibility."
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "CallRecord" },
+      "description": "Voice/video call logs scoped to participantIds."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "NotificationItem" },
+      "description": "Owner-only notification entries."
+    },
+    "/devices/{userId}/items/{deviceId}": {
+      "schema": { "$ref": "DeviceRecord" },
+      "description": "Owner-only registered devices for FCM."
+    },
+    "/blocked_users/{userId}/items/{blockedId}": {
+      "schema": { "$ref": "BlockedUser" },
+      "description": "Owner-only blocked contacts list."
+    }
+  }
+}
